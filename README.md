@@ -2247,7 +2247,7 @@ https://github.com/spd-778
 
 # License
 
-This project is intended for educational, portfolio, and DevOps/SRE demonstration purposes.
+This project is intended for personal educational, portfolio, and DevOps/SRE demonstration purposes.
 
 
 <img width="1710" height="1026" alt="image" src="https://github.com/user-attachments/assets/ab268816-e7e8-4b11-9aa8-941327f1fde2" />
