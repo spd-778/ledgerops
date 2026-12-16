@@ -30,6 +30,12 @@ data:
           - targets:
               - fraud-service.ledgerops.svc.cluster.local:8003
 
+      - job_name: ai-service
+        metrics_path: /metrics
+        static_configs:
+          - targets:
+              - ai-service.ledgerops.svc.cluster.local:8004
+
   prometheus-rules.yaml: |
     groups:
       - name: ledgerops-sre

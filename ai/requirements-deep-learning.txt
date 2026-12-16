@@ -1,0 +1,8 @@
+# OPTIONAL deep-learning / advanced-boosting dependencies (free, CPU only).
+# Not in core requirements: the default laptop-light install stays small.
+# PyTorch CPU wheel (no GPU, no paid anything):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# then:
+#   pip install -r ai/requirements-deep-learning.txt
+xgboost>=2.0
+lightgbm>=4.0

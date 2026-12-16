@@ -19,8 +19,13 @@ spec:
           ports:
             - containerPort: 8001
           env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ledgerops-secrets
+                  key: POSTGRES_PASSWORD
             - name: DATABASE_URL
-              value: postgresql+psycopg2://ledgerops:ledgerops_dev_password@postgres:5432/ledgerops
+              value: "postgresql+psycopg2://ledgerops:$(POSTGRES_PASSWORD)@postgres:5432/ledgerops"
           resources:
             requests:
               cpu: 100m

@@ -1,0 +1,17 @@
+{
+  "requests": 120,
+  "concurrency": 10,
+  "mix": "50% /predict, 50% /rag/query",
+  "errors": 0,
+  "error_rate": 0.0,
+  "wall_seconds": 2.006,
+  "throughput_req_per_sec": 59.81,
+  "latency_ms": {
+    "mean": 163.92,
+    "p50": 219.72,
+    "p95": 358.4,
+    "p99": 389.51,
+    "max": 449.16
+  },
+  "note": "Local smoke load test on the build host; synthetic data; not a production capacity claim."
+}

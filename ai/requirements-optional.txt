@@ -1,0 +1,2 @@
+# Optional extras are split so the default install stays laptop-light:
+# - ai/requirements-deep-learning.txt  (XGBoost/LightGBM; PyTorch CPU note inside)

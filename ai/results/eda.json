@@ -1,0 +1,52 @@
+{
+  "rows": 12000,
+  "accounts": 600,
+  "fraud_rows": 209,
+  "fraud_rate": 0.017416666666666667,
+  "amount_overall": {
+    "count": 12000.0,
+    "mean": 162.4794,
+    "std": 599.4099537624444,
+    "min": 1.64,
+    "25%": 34.2075,
+    "50%": 68.77,
+    "75%": 139.17,
+    "max": 30727.91
+  },
+  "amount_median_legit": 67.94,
+  "amount_median_fraud": 257.04,
+  "amount_mean_legit": 153.05282418793996,
+  "amount_mean_fraud": 694.2916267942583,
+  "mann_whitney_amount_fraud_greater": {
+    "U": 1872232.5,
+    "p_value": 2.456246697785157e-38
+  },
+  "night_rate_legit": 0.21134763802900516,
+  "night_rate_fraud": 0.19617224880382775,
+  "foreign_rate_legit": 0.4124332117716903,
+  "foreign_rate_fraud": 0.4449760765550239,
+  "top_feature_correlations_with_label": {
+    "amount_to_balance": 0.41147420419427366,
+    "device_age_days_log": -0.24445512104039888,
+    "merchant_risk": 0.21742958886679373,
+    "is_new_device": 0.2041463592168,
+    "log_amount": 0.15286619010900707,
+    "merchant_crypto": 0.15100535491642025,
+    "merchant_gift_cards": 0.12842225559766138,
+    "is_online": 0.11538753241224423
+  },
+  "note": "Synthetic data. Correlations describe the generator, not real banking.",
+  "data_quality": {
+    "rows": 12000,
+    "duplicate_transaction_ids": 0,
+    "null_cells": 0,
+    "non_positive_amounts": 0,
+    "unknown_merchants": [],
+    "fraud_rows": 209,
+    "fraud_rate": 0.017416666666666667,
+    "time_range": [
+      "2026-01-01 10:49:24.627223497",
+      "2026-06-30 15:26:29.582487868"
+    ]
+  }
+}

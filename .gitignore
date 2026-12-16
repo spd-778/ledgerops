@@ -225,3 +225,34 @@ __marimo__/
 crash.log
 crash.*.log
 .terraform.lock.hcl
+
+# LedgerOps AI
+ai/artifacts/
+mlops/mlruns/
+*.pkl
+ai/data/*.csv
+!ai/data/sample_transactions.csv
+mlops/mlflow.db
+
+# --- LedgerOps security / zero-cost policy ---
+.env*
+!.env.example
+k8s/secret.yaml
+*.pem
+*.key
+credentials*.json
+*credentials*
+!**/secret.example.yaml
+# datasets and model binaries (regenerate locally; never commit)
+*.csv
+!ai/data/sample_transactions.csv
+*.parquet
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+mlruns/
+**/mlruns/
+*.db
+!mlops/registry.json

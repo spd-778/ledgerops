@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LedgerOps AI — Fraud Intelligence (Synthetic Demo)</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:960px;background:#0f172a;color:#e2e8f0}
+.card{background:#1e293b;border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}
+input,select,button{padding:.5rem;margin:.25rem;border-radius:8px;border:1px solid #475569}
+button{background:#2563eb;color:#fff;cursor:pointer}pre{white-space:pre-wrap}
+.badge{background:#b45309;padding:.15rem .5rem;border-radius:999px;font-size:.8rem}
+.bar-row{display:flex;align-items:center;gap:.5rem;margin:.2rem 0;font-size:.85rem}
+.bar-name{width:230px;text-align:right}.bar-track{flex:1;background:#334155;border-radius:6px;height:16px}
+.bar-fill{background:#38bdf8;height:16px;border-radius:6px}.bar-val{width:110px}</style></head>
+<body>
+<h1>LedgerOps AI <span class="badge">Synthetic demo data</span></h1>
+<p>Fraud risk scoring + investigation assistant. Decision support only — a human analyst decides. Not affiliated with any bank. All metrics below are from synthetic data.</p>
+<div class="card"><h2>Model</h2><pre id="meta">loading…</pre></div>
+<div class="card"><h2>Model comparison — test PR-AUC (synthetic, unseen test set)</h2>
+<div id="chart">loading…</div><pre id="challenger"></pre></div>
+<div class="card"><h2>Drift, fairness slices, RAG evaluation</h2><pre id="ops">loading…</pre></div>
+<div class="card"><h2>Score a transaction</h2>
+<label>Amount <input id="amount" type="number" value="8500"></label>
+<label>Balance <input id="balance" type="number" value="9000"></label>
+<label>Hour <input id="hour" type="number" value="2" min="0" max="23"></label>
+<label>Merchant <select id="merchant"><option>grocery</option><option>electronics</option>
+<option selected>crypto</option><option>gift_cards</option><option>travel</option></select></label>
+<label>Country <input id="country" value="NG" size="3"></label>
+<label>Device age (days) <input id="device" type="number" value="0"></label>
+<button onclick="predict()">Predict</button><pre id="pred"></pre></div>
+<div class="card"><h2>Investigation assistant (RAG)</h2>
+<input id="q" size="70" value="What investigation steps should the analyst take for a flagged transaction?">
+<button onclick="ask()">Ask</button><pre id="rag"></pre></div>
+<script>
+const $=id=>document.getElementById(id);
+fetch('/model/metadata').then(r=>r.json()).then(d=>{
+  $('meta').textContent=`Mode: ${d.mode}\nServing model: ${d.model_name||'-'} (${d.model_version||'-'})\n${d.data_warning}`;});
+fetch('/dashboard/summary').then(r=>r.json()).then(d=>{
+  $('chart').innerHTML=d.model_comparison.map(m=>
+   `<div class="bar-row"><div class="bar-name">${m.model} (${m.source})</div>`+
+   `<div class="bar-track"><div class="bar-fill" style="width:${Math.round(m.test_pr_auc*100)}%"></div></div>`+
+   `<div class="bar-val">${m.test_pr_auc.toFixed(3)}</div></div>`).join('');
+  $('challenger').textContent=d.challenger_recommendation||'No challenger recommendation yet.';
+  $('ops').textContent=
+   `Drift (PSI>0.25) real test period: ${JSON.stringify(d.drift.unshifted_large_shift_features)}\n`+
+   `Drift simulated shift flagged: ${JSON.stringify(d.drift.simulated_shift_flagged)}\n\n`+
+   `Fairness slices (operational only, no protected attributes):\n`+
+   `${JSON.stringify(d.fairness?d.fairness.slice_disparities:null,null,1)}\n\n`+
+   `RAG evaluation: ${JSON.stringify(d.rag_evaluation,null,1)}`;});
+async function predict(){
+  const body={amount:+$('amount').value,balance_before:+$('balance').value,hour:+$('hour').value,
+    merchant_category:$('merchant').value,country:$('country').value,device_age_days:+$('device').value,
+    channel:'online',past_median_amount:80,txn_count_1h_past:4,txn_count_24h_past:9};
+  const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body)}); const d=await r.json();
+  $('pred').textContent=`Risk score: ${d.risk_score}/100  Band: ${d.decision_band}\n${d.explanation}\n`+
+   `Top factors: ${d.top_contributing_features.map(f=>f.feature).join(', ')}\nAction: ${d.recommended_action}`;}
+async function ask(){
+  const r=await fetch('/rag/query',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({question:$('q').value})}); const d=await r.json();
+  $('rag').textContent=d.answer+'\nCitations: '+d.citations.map(c=>c.chunk_id).join(', ')+
+   `\nEstimated tokens: ${d.usage?d.usage.estimated_total_tokens:'-'}  Cost CAD: ${d.usage?d.usage.estimated_cost_cad:'-'}`;}
+</script></body></html>

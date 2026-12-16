@@ -558,7 +558,7 @@ The services use environment variables for runtime configuration.
 Example:
 
 ```bash
-export DATABASE_URL="postgresql+psycopg2://ledgerops:ledgerops_dev_password@localhost:5432/ledgerops"
+export DATABASE_URL="postgresql+psycopg2://ledgerops:${POSTGRES_PASSWORD}@localhost:5432/ledgerops"
 ```
 
 Transaction Service also uses:
@@ -595,7 +595,7 @@ cd services/account-service
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-export DATABASE_URL="postgresql+psycopg2://ledgerops:ledgerops_dev_password@localhost:5432/ledgerops"
+export DATABASE_URL="postgresql+psycopg2://ledgerops:${POSTGRES_PASSWORD}@localhost:5432/ledgerops"
 uvicorn app.main:app --reload --port 8001
 ```
 
@@ -644,7 +644,7 @@ cd services/transaction-service
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-export DATABASE_URL="postgresql+psycopg2://ledgerops:ledgerops_dev_password@localhost:5432/ledgerops"
+export DATABASE_URL="postgresql+psycopg2://ledgerops:${POSTGRES_PASSWORD}@localhost:5432/ledgerops"
 export FRAUD_SERVICE_URL="http://127.0.0.1:8003"
 uvicorn app.main:app --reload --port 8002
 ```
@@ -1473,7 +1473,7 @@ ledgerops/
 ├── k8s/
 │   ├── namespace.yaml
 │   ├── configmap.yaml
-│   ├── secret.yaml
+│   ├── secret.example.yaml  (copy locally; real secret.yaml is gitignored)
 │   ├── postgres.yaml
 │   ├── account-service.yaml
 │   ├── transaction-service.yaml
@@ -2253,3 +2253,21 @@ This project is intended for personal educational, portfolio, and DevOps/SRE dem
 <img width="1710" height="1026" alt="image" src="https://github.com/user-attachments/assets/ab268816-e7e8-4b11-9aa8-941327f1fde2" />
 <img width="1710" height="1026" alt="image" src="https://github.com/user-attachments/assets/f0cc2baf-4bd7-4903-a266-ceea8ada1365" />
 
+
+---
+
+## LedgerOps AI Core (branch: feature/ai-platform)
+
+AI extension of the existing platform: synthetic-data fraud ML (rule baseline vs
+logistic regression / decision tree / random forest / gradient boosting / SVM),
+SHAP explanations, a RAG investigation assistant with guardrails, MLflow tracking,
+drift checks, and a FastAPI AI service with a small dashboard. The model advises a
+human analyst; it does not approve or reject real transactions. All AI metrics are
+on synthetic data — see the warning in [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
+
+- Start here: [DEMO.md](DEMO.md) · Progress: [PROGRESS.md](PROGRESS.md)
+- Learn it: [AI_LEARNING_GUIDE.md](AI_LEARNING_GUIDE.md) · Interview: [INTERVIEW_PREP.md](INTERVIEW_PREP.md)
+- Assessment: [docs/REPOSITORY_ASSESSMENT.md](docs/REPOSITORY_ASSESSMENT.md)
+- Run: `pip install -r ai/requirements-dev.txt && python -m ai.train --mlflow`
+  then `PYTHONPATH=.:services/ai-service uvicorn app.main:app --port 8004`
+  or `docker compose --profile ai up ai-service` (default stack unchanged).

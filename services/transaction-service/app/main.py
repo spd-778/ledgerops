@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 
 from app.database import SessionLocal, engine
 from app.models import Account, AuditEvent, Base, Transaction
+from app.shadow import shadow_predict
 
 
 logging.basicConfig(
@@ -359,6 +360,10 @@ def create_transaction(
 
             db.commit()
 
+            # Shadow AI score (off by default; never changes the outcome)
+            shadow_predict(transaction_id, payload.amount, source.balance,
+                           rule_decision="REJECTED")
+
             logger.warning(
                 "fraud_rejected transaction_id=%s risk_score=%s reason=%s",
                 transaction_id,
@@ -388,6 +393,11 @@ def create_transaction(
             actor="fraud-service",
             reason="transaction passed fraud rules",
         )
+
+        # Shadow AI score (off by default; logged comparison only, the
+        # transaction outcome below is unchanged either way)
+        shadow_predict(transaction_id, payload.amount, source.balance,
+                       rule_decision=fraud_data.get("decision", "APPROVED"))
 
         transaction = Transaction(
             transaction_id=transaction_id,
