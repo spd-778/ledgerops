@@ -3,5 +3,5 @@ uvicorn[standard]
 pydantic
 sqlalchemy
 psycopg2-binary
-pytest
+pytest>=9.0.3,<10
 httpx

@@ -101,3 +101,89 @@ data:
             annotations:
               summary: "High fraud rejection ratio"
               description: "More than 50% of fraud checks are being rejected."
+  ai-prometheus-rules.yaml: |
+    # LedgerOps AI service recording + alert rules.
+    # Metrics come from services/ai-service/app/main.py (/metrics).
+    # Keep in sync with the ai-prometheus-rules.yaml key in
+    # k8s/observability/prometheus-rules.yaml (a test asserts they match).
+    # Thresholds are starting points for a local demo, not production SLOs.
+    groups:
+      - name: ledgerops-ai-recording
+        interval: 30s
+        rules:
+          - record: ledgerops:ai_prediction_rate_5m
+            expr: sum(rate(ledgerops_ai_predictions_total{job="ai-service"}[5m]))
+          - record: ledgerops:ai_high_risk_ratio_5m
+            expr: |
+              sum(rate(ledgerops_ai_predictions_total{job="ai-service",band="HIGH_RISK_REVIEW"}[5m]))
+              / clamp_min(sum(rate(ledgerops_ai_predictions_total{job="ai-service"}[5m])), 0.000001)
+          - record: ledgerops:ai_error_ratio_5m
+            expr: |
+              sum(rate(ledgerops_ai_http_requests_total{job="ai-service",status=~"5.."}[5m]))
+              / clamp_min(sum(rate(ledgerops_ai_http_requests_total{job="ai-service"}[5m])), 0.000001)
+          - record: ledgerops:ai_prediction_p95_latency_5m
+            expr: |
+              histogram_quantile(0.95, sum by (le) (
+                rate(ledgerops_ai_prediction_latency_seconds_bucket{job="ai-service"}[5m])))
+          - record: ledgerops:ai_rag_refusal_ratio_5m
+            expr: |
+              sum(rate(ledgerops_ai_rag_requests_total{job="ai-service",outcome="refused"}[5m]))
+              / clamp_min(sum(rate(ledgerops_ai_rag_requests_total{job="ai-service"}[5m])), 0.000001)
+      - name: ledgerops-ai-alerts
+        rules:
+          - alert: LedgerOpsAiServiceDown
+            expr: up{job="ai-service"} == 0
+            for: 2m
+            labels: {severity: warning, service: ai-service}
+            annotations:
+              summary: "AI service is down (banking flow unaffected: shadow/fallback)"
+              description: "Prometheus cannot scrape ai-service. Transactions continue on rule-based flow."
+          - alert: LedgerOpsAiModelDegraded
+            expr: ledgerops_ai_model_loaded{job="ai-service"} == 0
+            for: 5m
+            labels: {severity: warning, service: ai-service}
+            annotations:
+              summary: "AI service in degraded rule-based mode"
+              description: "ML artifact not loaded; predictions use rule thresholds only."
+          - alert: LedgerOpsAiHighErrorRate
+            expr: ledgerops:ai_error_ratio_5m > 0.05
+            for: 5m
+            labels: {severity: warning, service: ai-service}
+            annotations:
+              summary: "High AI service 5xx error ratio"
+              description: "More than 5% of ai-service HTTP requests return 5xx over 5m."
+          - alert: LedgerOpsAiHighPredictionLatency
+            expr: ledgerops:ai_prediction_p95_latency_5m > 0.5
+            for: 5m
+            labels: {severity: warning, service: ai-service}
+            annotations:
+              summary: "AI prediction p95 latency above 500ms"
+              description: "Local load-test p95 was ~358ms; sustained >500ms needs investigation."
+          - alert: LedgerOpsAiHighRiskBandSpike
+            expr: ledgerops:ai_high_risk_ratio_5m > 0.50
+            for: 10m
+            labels: {severity: warning, service: ai-service}
+            annotations:
+              summary: "Over half of AI predictions are HIGH_RISK_REVIEW"
+              description: "Possible fraud burst, drift, or model/threshold problem. Human review queue may flood."
+          - alert: LedgerOpsAiNoPredictions
+            expr: sum(rate(ledgerops_ai_predictions_total{job="ai-service"}[15m])) == 0
+            for: 15m
+            labels: {severity: info, service: ai-service}
+            annotations:
+              summary: "No AI predictions in 15m"
+              description: "Expected in a quiet local demo; disable/tune where traffic is naturally low."
+          - alert: LedgerOpsAiRagRefusalSpike
+            expr: ledgerops:ai_rag_refusal_ratio_5m > 0.50
+            for: 10m
+            labels: {severity: warning, service: ai-service}
+            annotations:
+              summary: "Over half of RAG queries refused"
+              description: "Possible prompt-injection probing or guardrail misconfiguration."
+          - alert: LedgerOpsAiFeatureDrift
+            expr: ledgerops_ai_drift_large_shift_features{job="ai-service"} > 0
+            for: 5m
+            labels: {severity: warning, service: ai-service}
+            annotations:
+              summary: "Feature drift: PSI > 0.25 in latest drift report"
+              description: "Run python -m ai.drift, inspect mlops/drift_report.json; do not auto-retrain/promote."

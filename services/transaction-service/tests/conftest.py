@@ -1,5 +1,5 @@
 import os
 
-os.environ["DATABASE_URL"] = (
-    "postgresql+psycopg2://ledgerops:ledgerops_dev_password@localhost:5432/ledgerops"
-)
+# Tests never touch a real database. SQLite in-memory satisfies the
+# DATABASE_URL requirement at import time without any credential.
+os.environ.setdefault("DATABASE_URL", "sqlite://")

@@ -6,8 +6,11 @@ namespace: ledgerops
 resources:
   - namespace.yaml
   - configmap.yaml
-  - secret.yaml
   - postgres.yaml
   - account-service.yaml
   - fraud-service.yaml
   - transaction-service.yaml
+
+# NOTE: ledgerops-secrets is created locally with kubectl create secret
+# (see secret.example.yaml). The real secret.yaml is gitignored and is
+# intentionally NOT part of this kustomization.

@@ -79,5 +79,27 @@ services:
           cpus: "1.00"
           memory: 512M
 
+  # Optional AI profile: docker compose --profile ai up ai-service
+  # Default stack is unchanged without the profile.
+  ai-service:
+    profiles: ["ai"]
+    build:
+      context: .
+      dockerfile: services/ai-service/Dockerfile
+    container_name: ledgerops-ai-service
+    restart: unless-stopped
+    environment:
+      LEDGEROPS_AI_AUTOTRAIN: "1"
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+    ports:
+      - "8004:8004"
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 1G
+
 volumes:
   ledgerops_postgres_data:

@@ -1,0 +1,218 @@
+{
+  "reference": "train period",
+  "current": "test period with simulated shift",
+  "unshifted_test": {
+    "features": {
+      "log_amount": {
+        "psi": 0.0037,
+        "ks_statistic": 0.0181,
+        "ks_p_value": 0.7123056335165562
+      },
+      "amount_to_balance": {
+        "psi": 0.0035,
+        "ks_statistic": 0.0129,
+        "ks_p_value": 0.9624932396555919
+      },
+      "amount_vs_past_median": {
+        "psi": 0.0555,
+        "ks_statistic": 0.0387,
+        "ks_p_value": 0.02303422802866734
+      },
+      "txn_count_1h_past": {
+        "psi": 0.0,
+        "ks_statistic": 0.0042,
+        "ks_p_value": 1.0
+      },
+      "txn_count_24h_past": {
+        "psi": 0.0005,
+        "ks_statistic": 0.0067,
+        "ks_p_value": 0.9999998729730367
+      },
+      "amount_sum_24h_past_log": {
+        "psi": 0.0004,
+        "ks_statistic": 0.0125,
+        "ks_p_value": 0.972505377343913
+      },
+      "hours_since_prev_log": {
+        "psi": 0.0835,
+        "ks_statistic": 0.0684,
+        "ks_p_value": 1.7824473854318222e-06
+      },
+      "hour": {
+        "psi": 0.0079,
+        "ks_statistic": 0.0202,
+        "ks_p_value": 0.5713779177399766
+      },
+      "is_night": {
+        "psi": 0.0032,
+        "ks_statistic": 0.0248,
+        "ks_p_value": 0.31825917630399747
+      },
+      "is_weekend": {
+        "psi": 0.0009,
+        "ks_statistic": 0.0136,
+        "ks_p_value": 0.9429850089745092
+      },
+      "account_age_days_log": {
+        "psi": 0.0304,
+        "ks_statistic": 0.0533,
+        "ks_p_value": 0.00042417698159562706
+      },
+      "device_age_days_log": {
+        "psi": 0.0083,
+        "ks_statistic": 0.0271,
+        "ks_p_value": 0.22087883709231268
+      },
+      "is_new_device": {
+        "psi": 0.0,
+        "ks_statistic": 0.0007,
+        "ks_p_value": 1.0
+      },
+      "is_foreign": {
+        "psi": 0.0,
+        "ks_statistic": 0.0027,
+        "ks_p_value": 1.0
+      },
+      "is_online": {
+        "psi": 0.0,
+        "ks_statistic": 0.0019,
+        "ks_p_value": 1.0
+      },
+      "merchant_risk": {
+        "psi": 0.0063,
+        "ks_statistic": 0.0121,
+        "ks_p_value": 0.9805680906028975
+      },
+      "merchant_electronics": {
+        "psi": 0.0,
+        "ks_statistic": 0.0025,
+        "ks_p_value": 1.0
+      },
+      "merchant_crypto": {
+        "psi": 0.0,
+        "ks_statistic": 0.0029,
+        "ks_p_value": 1.0
+      },
+      "merchant_gift_cards": {
+        "psi": 0.0,
+        "ks_statistic": 0.0053,
+        "ks_p_value": 0.9999999999938503
+      },
+      "merchant_travel": {
+        "psi": 0.0,
+        "ks_statistic": 0.0053,
+        "ks_p_value": 0.9999999999938503
+      }
+    },
+    "large_shift_features_psi_gt_0.25": [],
+    "note": "Immediate drift signals need no labels. True performance degradation needs delayed fraud labels, which arrive later."
+  },
+  "shifted_test": {
+    "features": {
+      "log_amount": {
+        "psi": 1.2934,
+        "ks_statistic": 0.4471,
+        "ks_p_value": 9.822148552470541e-269
+      },
+      "amount_to_balance": {
+        "psi": 0.0035,
+        "ks_statistic": 0.0129,
+        "ks_p_value": 0.9624932396555919
+      },
+      "amount_vs_past_median": {
+        "psi": 0.0555,
+        "ks_statistic": 0.0387,
+        "ks_p_value": 0.02303422802866734
+      },
+      "txn_count_1h_past": {
+        "psi": 0.0,
+        "ks_statistic": 0.0042,
+        "ks_p_value": 1.0
+      },
+      "txn_count_24h_past": {
+        "psi": 0.0005,
+        "ks_statistic": 0.0067,
+        "ks_p_value": 0.9999998729730367
+      },
+      "amount_sum_24h_past_log": {
+        "psi": 0.0004,
+        "ks_statistic": 0.0125,
+        "ks_p_value": 0.972505377343913
+      },
+      "hours_since_prev_log": {
+        "psi": 0.0835,
+        "ks_statistic": 0.0684,
+        "ks_p_value": 1.7824473854318222e-06
+      },
+      "hour": {
+        "psi": 0.0079,
+        "ks_statistic": 0.0202,
+        "ks_p_value": 0.5713779177399766
+      },
+      "is_night": {
+        "psi": 0.0032,
+        "ks_statistic": 0.0248,
+        "ks_p_value": 0.31825917630399747
+      },
+      "is_weekend": {
+        "psi": 0.0009,
+        "ks_statistic": 0.0136,
+        "ks_p_value": 0.9429850089745092
+      },
+      "account_age_days_log": {
+        "psi": 0.0304,
+        "ks_statistic": 0.0533,
+        "ks_p_value": 0.00042417698159562706
+      },
+      "device_age_days_log": {
+        "psi": 0.0083,
+        "ks_statistic": 0.0271,
+        "ks_p_value": 0.22087883709231268
+      },
+      "is_new_device": {
+        "psi": 0.0,
+        "ks_statistic": 0.0007,
+        "ks_p_value": 1.0
+      },
+      "is_foreign": {
+        "psi": 0.1522,
+        "ks_statistic": 0.1938,
+        "ks_p_value": 3.62247521920962e-49
+      },
+      "is_online": {
+        "psi": 0.0,
+        "ks_statistic": 0.0019,
+        "ks_p_value": 1.0
+      },
+      "merchant_risk": {
+        "psi": 0.0063,
+        "ks_statistic": 0.0121,
+        "ks_p_value": 0.9805680906028975
+      },
+      "merchant_electronics": {
+        "psi": 0.0,
+        "ks_statistic": 0.0025,
+        "ks_p_value": 1.0
+      },
+      "merchant_crypto": {
+        "psi": 0.0,
+        "ks_statistic": 0.0029,
+        "ks_p_value": 1.0
+      },
+      "merchant_gift_cards": {
+        "psi": 0.0,
+        "ks_statistic": 0.0053,
+        "ks_p_value": 0.9999999999938503
+      },
+      "merchant_travel": {
+        "psi": 0.0,
+        "ks_statistic": 0.0053,
+        "ks_p_value": 0.9999999999938503
+      }
+    },
+    "large_shift_features_psi_gt_0.25": [
+      "log_amount"
+    ],
+    "note": "Immediate drift signals need no labels. True performance degradation needs delayed fraud labels, which arrive later."
+  }
+}

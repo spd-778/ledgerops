@@ -1,0 +1,75 @@
+{
+  "models": [
+    {
+      "version": "ledgerops-ai-1.0.0",
+      "model_name": "gradient_boosting",
+      "status": "candidate",
+      "metrics_test": {
+        "threshold": 0.039999999999999994,
+        "accuracy": 0.9794444444444445,
+        "precision": 0.4339622641509434,
+        "recall": 0.7666666666666667,
+        "f1": 0.5542168674698795,
+        "balanced_accuracy": 0.8748587570621469,
+        "roc_auc": 0.9597928436911489,
+        "pr_auc": 0.7327630469275894,
+        "confusion_matrix": {
+          "tn": 1740,
+          "fp": 30,
+          "fn": 7,
+          "tp": 23
+        },
+        "false_positive_rate": 0.01694915254237288,
+        "false_negative_rate": 0.23333333333333334,
+        "business_cost_total": 4250.0,
+        "business_cost_per_1000_txn": 2361.1111111111113
+      },
+      "dataset_fingerprint": "d0c285e3779a85b0",
+      "seed": 42,
+      "artifact_path": "ai/artifacts/model.pkl",
+      "registered_at": "2026-12-16T06:14:32.009734+00:00",
+      "promotion_requires": "named human approver + validation review"
+    },
+    {
+      "version": "ledgerops-ai-1.1.0-candidate",
+      "model_name": "gradient_boosting_tuned",
+      "status": "candidate",
+      "metrics_test": {
+        "threshold": 0.02,
+        "accuracy": 0.9611111111111111,
+        "precision": 0.2777777777777778,
+        "recall": 0.8333333333333334,
+        "f1": 0.4166666666666667,
+        "balanced_accuracy": 0.8983050847457628,
+        "roc_auc": 0.9753107344632768,
+        "pr_auc": 0.7412416914462041,
+        "confusion_matrix": {
+          "tn": 1705,
+          "fp": 65,
+          "fn": 5,
+          "tp": 25
+        },
+        "false_positive_rate": 0.03672316384180791,
+        "false_negative_rate": 0.16666666666666666,
+        "business_cost_total": 4125.0,
+        "business_cost_per_1000_txn": 2291.6666666666665
+      },
+      "dataset_fingerprint": "d0c285e3779a85b0",
+      "seed": 42,
+      "artifact_path": "ai/artifacts/challenger_model.pkl",
+      "registered_at": "2026-12-16T06:21:05.603128+00:00",
+      "promotion_requires": "named human approver + validation review",
+      "role": "challenger",
+      "recommendation": "Recommend promoting gradient_boosting_tuned after human review: validation PR-AUC 0.746 vs serving champion 0.697. NOT auto-promoted; Sai (named approver) must approve, and serving needs the optional LightGBM dependency if the challenger is LightGBM.",
+      "best_params": {
+        "max_iter": 300,
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0
+      },
+      "shap_available": true
+    }
+  ],
+  "champion_version": null
+}
